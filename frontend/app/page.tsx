@@ -1,4 +1,5 @@
-import GameCard from "../components/gameCard" 
+import GameCard from "@/components/gameCard" 
+import { games } from "@/hub"
 export default function Home(){
     return (
         <section className="home-page">
