@@ -1,26 +1,164 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0b0b14; /* near jet black with blue tint */
+  color: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.menu-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: fixed;
+  top: 16px;
+  left: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.menu-button span {
+  width: 26px;
+  height: 3px;
+  background-color: #efe6ff;
+  box-shadow: 0 0 6px rgba(170, 120, 255, 0.35);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.home-hero {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 0 24px;
+}
+
+.page-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+  color: #efe6ff;
+  text-shadow:
+    0 0 12px rgba(170, 120, 255, 0.6),
+    0 0 24px rgba(170, 120, 255, 0.4);
+}
+
+.hero-subtitle {
+  max-width: 640px;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  opacity: 0.85;
+  color: #6f8cff; /* neon blue-ish */
+  animation: pulse 2s infinite alternate;
+}
+
+/* Pulse keyframes */
+@keyframes pulse {
+  from {
+    text-shadow: 0 0 3px #6f8cff, 0 0 5px #6f8cff;
+  }
+  to {
+    text-shadow: 0 0 10px #6f8cff, 0 0 20px #6f8cff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 32px 64px 48px 64px; /* top reduced from 48px → 32px */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.game-card {
+  background-color: #2a083f;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+
+  position: relative;
+
+  /* Neon border */
+  border: 1px solid rgba(177, 156, 255, 0.6);
+
+  /* ALWAYS-ON neon glow */
+  box-shadow:
+    0 0 10px rgba(177, 156, 255, 0.45),
+    0 0 18px rgba(177, 156, 255, 0.3);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.game-card:hover {
+  transform: scale(1.035);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 140px;
+  background-color: #22223a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+.game-card h3 {
+  margin: 8px 0 0;
+  font-size: 1.25rem;
+}
+
+.game-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.game-card h3,
+.game-card p {
+  margin: 0; /* make sure spacing is consistent */
+}
+
+.game-difficulty {
+  font-size: 0.98rem;
+  color: #cfc6ff;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.game-difficulty span {
+  color: #cfc6ff;
+  font-weight: 600;
+}
+
+.game-card .play {
+  margin-top: auto;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #ffffff; /* simple white */
+  color: #3c0a5f; /* dark purple text to match card */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.game-card .play:hover {
+  filter: brightness(1.1); /* subtle hover brightening */
 }
