@@ -7,6 +7,12 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+.page {
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
 .menu-button {
   background: none;
   border: none;
@@ -27,6 +33,26 @@ body {
   box-shadow: 0 0 6px rgba(170, 120, 255, 0.35);
   border-radius: 2px;
   transition: all 0.3s ease;
+}
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 25, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.nav-overlay ul {
+  list-style: none;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.nav-overlay li {
+  margin: 16px 0;
 }
 
 .home-hero {
