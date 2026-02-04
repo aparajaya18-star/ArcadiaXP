@@ -31,7 +31,7 @@ export default function NavMenu() {
             
           </Link>
 
-          <Link href="/games" onClick={() => setOpen(false)}>
+          <Link href="/future_games" onClick={() => setOpen(false)}>
             <GameControllerIcon size={24} weight="bold" />
           </Link>
 

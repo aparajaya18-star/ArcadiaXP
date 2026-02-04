@@ -1,4 +1,6 @@
-export default function GameCard({ title, description, difficulty }) {
+import Link from "next/link"
+
+export default function GameCard({ title, description, difficulty, link }) {
   return (
     <div className="game-card">
       <div className="image-placeholder">Image</div>
@@ -11,7 +13,9 @@ export default function GameCard({ title, description, difficulty }) {
         Difficulty: <span>{difficulty}</span>
       </p>
 
-      <button className="play">Play</button>
+      <Link href={link}>
+        <button className="play">Play</button>
+      </Link>
     </div>
   );
 }

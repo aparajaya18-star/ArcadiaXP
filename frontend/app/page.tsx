@@ -15,16 +15,19 @@ export default function Home() {
           title="Random Guesser"
           description="Test your luck and logic with random guesses!"
           difficulty="Easy"
+          link="/games/random-guess"
         />
         <GameCard
           title="Tic-Tac-Toe"
           description="Classic strategy game against AI or a friend."
           difficulty="Medium"
+          link="/games/tic-tac-toe"
         />
         <GameCard
           title="Memory Match"
           description="Sharpen your memory in this fun matching game."
           difficulty="Medium"
+          link="/games/memory-match"
         />
       </div>
     </section>
