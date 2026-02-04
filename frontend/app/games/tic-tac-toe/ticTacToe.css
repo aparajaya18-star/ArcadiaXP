@@ -1,0 +1,55 @@
+.tic-tac-toe-card {
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #7f00ff, 0 0 40px #0ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.neon-board {
+  display: grid;               /* ensures grid layout */
+  grid-template-columns: repeat(3, 72px); /* 3 columns, fixed cell width */
+  grid-template-rows: repeat(3, 72px);    /* optional: fixed height */
+  gap: 10px;
+  background: rgba(0,0,0,0.5);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 15px #ff00ff, 0 0 30px #0ff;
+}
+
+.neon-cell {
+  width: 72px;    /* fixed width for grid */
+  height: 72px;   /* fixed height */
+  border: 2px solid #ff00ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 10px #ff00ff;
+  transition: all 0.2s ease-in-out;
+}
+
+.neon-cell:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #0ff, 0 0 30px #ff00ff;
+}
+
+.neon-button {
+  color: #ff00ff;
+  background: transparent;
+  border: 2px solid #ff00ff;
+  border-radius: 10px;
+  padding: 10px 20px;
+  text-shadow: 0 0 5px #ff00ff, 0 0 10px #0ff;
+  box-shadow: 0 0 10px #ff00ff, 0 0 20px #0ff;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.neon-button:hover {
+  color: #0ff;
+  border-color: #0ff;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #ff00ff;
+}
