@@ -33,17 +33,14 @@ export default function NavMenu() {
 
           <Link href="/games" onClick={() => setOpen(false)}>
             <GameControllerIcon size={24} weight="bold" />
-            
           </Link>
 
           <Link href="/profile" onClick={() => setOpen(false)}>
             <UserIcon size={24} weight="bold" />
-            
           </Link>
 
           <Link href="/about" onClick={() => setOpen(false)}>
             <InfoIcon size={24} weight="bold" />
-         
           </Link>
         </nav>
       )}

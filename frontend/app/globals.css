@@ -29,15 +29,40 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  filter: drop-shadow(0 0 12px rgba(170, 120, 255, 0.25));
 }
 
 .menu-button span {
   width: 26px;
   height: 3px;
   background-color: #efe6ff;
-  box-shadow: 0 0 6px rgba(170, 120, 255, 0.35);
+
+  box-shadow:
+    0 0 6px rgba(170, 120, 255, 0.6),
+    0 0 12px rgba(170, 120, 255, 0.45),
+    0 0 20px rgba(170, 120, 255, 0.25);
+
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #efe6ff,
+    #ffffff
+  );
   border-radius: 2px;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-button:hover span {
+  box-shadow:
+    0 0 8px rgba(170, 120, 255, 0.8),
+    0 0 16px rgba(170, 120, 255, 0.6),
+    0 0 28px rgba(170, 120, 255, 0.4);
+
+  transform: scaleX(1.05);
+}
+
+.menu-button:active span {
+  transform: scaleX(0.9);
 }
 
 .nav-dropdown {
@@ -47,7 +72,9 @@ body {
   background: #12071f;
   border: 1px solid rgba(170, 120, 255, 0.25);
   border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(170, 120, 255, 0.15);
 
   display: flex;
   flex-direction: column;
@@ -58,30 +85,28 @@ body {
 .nav-dropdown a {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
 
-  padding: 8px 16px;
+  padding: 10px;
   text-decoration: none;
   color: #efe6ff;
-  font-size: 0.95rem;
 
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .nav-dropdown a:hover {
+  transform: scale(1.08);
   background: rgba(170, 120, 255, 0.12);
   color: #ffffff;
   filter: drop-shadow(0 0 4px rgba(170, 120, 255, 0.35));
 }
 
-.nav-dropdown a {
-  color: #efe6ff;
+.nav-dropdown a:hover svg {
+  filter: drop-shadow(0 0 6px rgba(170, 120, 255, 0.6));
 }
 
-.nav-dropdown a:visited,
-.nav-dropdown a:hover,
 .nav-dropdown a:active {
-  color: #efe6ff;
+  transform: scale(0.96);
 }
 
 .nav-dropdown svg {
@@ -94,11 +119,11 @@ body {
 @keyframes dropdown {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-6px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
