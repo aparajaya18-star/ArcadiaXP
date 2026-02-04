@@ -260,3 +260,55 @@ body {
 .game-card .play:hover {
   filter: brightness(1.1); /* subtle hover brightening */
 }
+
+.highscore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.trophy-icon {
+  image-rendering: pixelated;
+  width: 1.4em; /* make it slightly bigger */
+  height: 1.4em;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.3em;
+
+  /* Glow */
+  filter: drop-shadow(0 0 6px #7f5cff)
+          drop-shadow(0 0 12px #4cc9f0);
+  transition: filter 0.3s ease;
+}
+
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: "Orbitron", system-ui, sans-serif;
+  color: #e6d9ff;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.game-title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 0 0 6px #7f5cff, 0 0 12px #4cc9f0;
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+.header-icon {
+  image-rendering: pixelated;
+}
+
+@keyframes neonPulse {
+  0%, 100% { text-shadow: 0 0 6px #7f5cff, 0 0 12px #4cc9f0; }
+  50% { text-shadow: 0 0 12px #7f5cff, 0 0 24px #4cc9f0; }
+}

@@ -1,0 +1,283 @@
+/* ==========================
+   Page Container & Background
+   ========================== */
+.game-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-family: "Orbitron", system-ui, sans-serif;
+  color: #e6d9ff;
+  background: radial-gradient(circle at top, #1b0033, #090014);
+  overflow: hidden; /* for particle/grid animations */
+}
+
+.random-guess-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem; /* space between heading and card */
+}
+
+/* Optional neon grid / particle background */
+.arcade-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 95%, rgba(127,92,255,0.15) 100%),
+    linear-gradient(90deg, transparent 95%, rgba(127,92,255,0.15) 100%);
+  background-size: 40px 40px;
+  animation: gridMove 12s linear infinite;
+  z-index: 0;
+  pointer-events: none; /* background doesn’t block clicks */
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 400px 400px, 400px 400px; }
+}
+
+/* ==========================
+   Game Header
+   ========================== */
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.game-header-icon {
+  width: 2rem;               /* adjust as needed */
+  height: 2rem;
+  image-rendering: pixelated; /* keeps sharp edges */
+}
+
+.game-header-title {
+  font-size: 2rem;
+  color: #e6d9ff;
+  text-shadow:
+    0 0 5px #7f5cff,
+    0 0 10px #7f5cff,
+    0 0 20px #4cc9f0,
+    0 0 30px #4cc9f0;
+  animation: neonGlow 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes neonGlow {
+  0% {
+    text-shadow:
+      0 0 5px #7f5cff,
+      0 0 10px #7f5cff,
+      0 0 20px #4cc9f0,
+      0 0 30px #4cc9f0;
+  }
+  50% {
+    text-shadow:
+      0 0 10px #7f5cff,
+      0 0 15px #7f5cff,
+      0 0 30px #4cc9f0,
+      0 0 45px #4cc9f0;
+  }
+  100% {
+    text-shadow:
+      0 0 5px #7f5cff,
+      0 0 10px #7f5cff,
+      0 0 20px #4cc9f0,
+      0 0 30px #4cc9f0;
+  }
+}
+
+/* ==========================
+   Game Card
+   ========================== */
+.random-guess-card {
+  position: relative;
+  z-index: 1; /* above background */
+  background: rgba(30, 0, 60, 0.75);
+  border: 2px solid #7f5cff;
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(127, 92, 255, 0.6),
+              0 0 40px rgba(127, 92, 255, 0.3);
+}
+
+/* Win / Shake Animations */
+.random-guess-card.win {
+  animation: winPulse 1.2s ease-in-out infinite;
+  border-color: #4cc9f0;
+}
+
+.random-guess-card.shake {
+  animation: shake 0.3s;
+}
+
+@keyframes winPulse {
+  0% { box-shadow: 0 0 15px #4cc9f0; }
+  50% { box-shadow: 0 0 40px #7f5cff; }
+  100% { box-shadow: 0 0 15px #4cc9f0; }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+/* ==========================
+   Text Elements
+   ========================== */
+.feedback {
+  margin-bottom: 1rem;
+  min-height: 1.5em;
+  font-size: 0.95rem;
+}
+
+.attempts {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* ==========================
+   Highscore/Trophy
+   ========================== */
+.highscore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  animation: subtleGlow 2s ease-in-out infinite alternate;
+}
+
+.trophy-icon {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+@keyframes subtleGlow {
+  0% {
+    text-shadow: 0 0 4px #7f5cff;
+  }
+  50% {
+    text-shadow: 0 0 8px #7f5cff, 0 0 12px #4cc9f0;
+  }
+  100% {
+    text-shadow: 0 0 4px #7f5cff;
+  }
+}
+
+.correct-feedback {
+  font-weight: 700;
+  font-size: 1.2rem; /* slightly bigger */
+  background: linear-gradient(90deg, #7f5cff, #4cc9f0);
+  background-clip: text;        /* standard property */
+  -webkit-background-clip: text; /* for WebKit browsers */
+  -webkit-text-fill-color: transparent;
+  animation: gradientPulse 1.5s ease-in-out infinite;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@keyframes gradientPulse {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==========================
+   Inputs
+   ========================== */
+.random-guess-card input {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: 1px solid #7f5cff;
+  background: #120021;
+  color: #fff;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+}
+
+.random-guess-card input:focus {
+  box-shadow: 0 0 10px #7f5cff;
+}
+
+/* Remove number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* ==========================
+   Buttons
+   ========================== */
+.random-guess-card button {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 0.8rem;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #7f5cff, #4cc9f0);
+  color: #090014;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.random-guess-card button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(76, 201, 240, 0.8);
+}
+
+.random-guess-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.random-guess-card .restart {
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, #ff5c8a, #ffb703);
+}
+
+/* ==========================
+   Range Selector
+   ========================== */
+.range-selector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.range-selector button {
+  flex: 1;
+  padding: 0.4rem;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  background: #120021;
+  color: #7f5cff;
+  border: 1px solid #7f5cff;
+}
+
+.range-selector button.active {
+  background: linear-gradient(135deg, #7f5cff, #4cc9f0);
+  color: #090014;
+}
