@@ -5,7 +5,7 @@ export default function TicTacToePage() {
   return (
     <main className="game-page">
       <div className="arcade-bg" />
-      <TicTacToeGame />
+        <TicTacToeGame />
     </main>
   );
 }

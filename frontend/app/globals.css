@@ -13,6 +13,23 @@ body {
   padding: 0 20px;
 }
 
+.arcade-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 95%, rgba(127,92,255,0.15) 100%),
+    linear-gradient(90deg, transparent 95%, rgba(127,92,255,0.15) 100%);
+  background-size: 40px 40px;
+  animation: gridMove 12s linear infinite;
+  z-index: 0;
+  pointer-events: none; /* background doesn’t block clicks */
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 400px 400px, 400px 400px; }
+}
+
 .nav-container {
   position: fixed;
   top: 16px;
